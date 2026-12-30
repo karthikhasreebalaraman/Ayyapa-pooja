@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Group Ayyappa Pooja invitation</title>
+<meta name="claude:search" content="An animated envelope invitation for a Group Ayyappa Pooja. Tap the envelope to open it and see the green invitation card with its venue QR code. A digital e-invite.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#082c1b;color:#f2d27a;font-family:Georgia,serif;min-height:100vh;overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;transition:opacity .6s}
+#env{position:relative;width:min(86vw,420px);aspect-ratio:3/2;border:0;background:none;cursor:pointer;perspective:1200px}
+.back,.front,.flap,.letter{position:absolute}
+.back{inset:0;background:#7a5a17;border-radius:8px}
+.letter{left:6%;width:88%;top:6%;height:88%;background:#0f4a2e url(card.jpg) top/100% auto;border:2px solid #e9c15c;border-radius:6px;z-index:1;transition:transform 1s .7s}
+.front{inset:0;z-index:2;border-radius:8px;background:linear-gradient(#d9b252,#c49b3c);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.flap{left:0;top:0;width:100%;height:60%;z-index:3;background:#e9c568;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s,z-index 0s .35s}
+.seal{position:absolute;left:50%;top:57%;z-index:4;width:72px;height:72px;margin:-36px;border-radius:50%;background:#8c1f2b;border:3px solid #f2d27a;color:#f9e3a1;font-size:36px;line-height:64px;text-align:center;transition:opacity .3s;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.open .flap{transform:rotateX(180deg);z-index:0}
+.open .seal{opacity:0;animation:none}
+.open .letter{transform:translateY(-62%)}
+#hint{font-size:20px;letter-spacing:2px}
+.gone{opacity:0;pointer-events:none}
+</style>
+<div id="stage">
+  <button id="env" aria-label="Open the invitation">
+    <span class="back"></span><span class="letter"></span><span class="front"></span><span class="flap"></span><span class="seal">ॐ</span>
+  </button>
+  <div id="hint">Tap to open</div>
+</div>
+
+<style>
+#view{display:none;min-height:100vh;padding:12px;align-items:center;justify-content:center}
+#view.show{display:flex;animation:rise .8s both}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.9)}}
+.card{position:relative;width:min(100%,600px)}
+.card img{display:block;width:100%;height:auto;border-radius:8px}
+.qr{position:absolute;left:71.1%;top:66.55%;width:20.5%;height:11.6%}
+</style>
+<main id="view">
+  <div class="card">
+    <img src="card.jpg" alt="Om Swamiye Saranam Ayyappa. Gathering as one family of devotees, let us offer our prayers and receive the grace of Lord Ayyappa. You and your family are warmly invited to our Group Ayyappa Pooja. Saturday, 2nd January 2027, 6.00 PM onwards. Venue: Sri Devi Karumari Amman Temple, Tansi Nagar 2nd Street, Velachery, Chennai 600 042. All Ayyappas are welcome. Kindly join us and be blessed. Swamiye Saranam Ayyappa.">
+    <a class="qr" href="https://scan.page/UbIW9u" target="_blank" rel="noopener" aria-label="Open the QR code link"></a>
+  </div>
+</main>
+
+<script>
+const env=document.getElementById('env'),stage=document.getElementById('stage'),view=document.getElementById('view');
+env.onclick=()=>{
+  env.onclick=null;
+  env.classList.add('open');
+  document.getElementById('hint').classList.add('gone');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(()=>{stage.classList.add('gone');setTimeout(()=>{stage.style.display='none';view.classList.add('show')},still?0:600)},still?0:1900);
+};
+</script>
+</body>
+</html>
